@@ -37,15 +37,7 @@ export function createApp({ sessionsService, checkReady, dev = false }) {
   api
     .route("/health")
     .get(async (_request, response) => {
-      try {
-        await checkReady();
-      } catch {
-        throw new AppError(
-          503,
-          "DATABASE_UNAVAILABLE",
-          "Check that local MongoDB is running and try again.",
-        );
-      }
+      await checkReady();
       response.json({ data: { status: "ready" } });
     })
     .all(methodNotAllowed("GET, HEAD"));

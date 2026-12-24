@@ -1,8 +1,26 @@
+import {
+  MongoDriverError,
+  MongoNetworkError,
+  MongoServerSelectionError,
+} from "mongodb";
 import { AppError } from "../utils/app-error.js";
 
 function toPublicError(error) {
   if (error instanceof AppError) {
     return error;
+  }
+
+  if (
+    error instanceof MongoNetworkError ||
+    error instanceof MongoServerSelectionError ||
+    (error instanceof MongoDriverError &&
+      error.name === "MongoWaitQueueTimeoutError")
+  ) {
+    return new AppError(
+      503,
+      "DATABASE_UNAVAILABLE",
+      "Check that local MongoDB is running, then reload saved state before retrying a change.",
+    );
   }
 
   if (error?.type === "entity.too.large") {
@@ -26,6 +44,7 @@ function toPublicError(error) {
 
   if (
     error?.type === "entity.parse.failed" ||
+    error?.type === "request.aborted" ||
     error?.type === "request.size.invalid" ||
     (error instanceof URIError && error.status === 400)
   ) {
@@ -48,9 +67,20 @@ export function errorHandler(error, _request, response, next) {
     return next(error);
   }
 
-  const { status, code, message, details } = toPublicError(error);
+  const {
+    status,
+    code,
+    message,
+    details: { issues, missingSkus },
+  } = toPublicError(error);
   response.locals.errorCode = code;
   return response.status(status).json({
-    error: { code, message, requestId: response.locals.requestId, ...details },
+    error: {
+      code,
+      message,
+      requestId: response.locals.requestId,
+      issues,
+      missingSkus,
+    },
   });
 }

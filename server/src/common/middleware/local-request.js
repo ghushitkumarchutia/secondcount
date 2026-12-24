@@ -3,11 +3,15 @@ import { AppError } from "../utils/app-error.js";
 
 export function localHostGuard(dev) {
   return (request, _response, next) => {
-    const host = request.get("host");
+    const hosts = request.headersDistinct.host ?? [];
+    const [host] = hosts;
     const apiHost = `${LOOPBACK_ADDRESS}:${request.socket.localPort}`;
     const devHost = `${LOOPBACK_ADDRESS}:5173`;
 
-    if (host !== apiHost && !(dev && host === devHost)) {
+    if (
+      hosts.length !== 1 ||
+      (host !== apiHost && !(dev && host === devHost))
+    ) {
       throw new AppError(
         403,
         "HOST_NOT_ALLOWED",
