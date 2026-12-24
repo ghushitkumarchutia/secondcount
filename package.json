@@ -13,10 +13,12 @@
     "server"
   ],
   "scripts": {
+    "dev:api": "node --watch --env-file=.env server/src/index.js --dev",
     "dev:web": "npm run dev --workspace client",
     "build": "npm run build --workspace client",
     "lint": "eslint .",
-    "test:unit": "node --test server/test/sessions.validation.test.js server/test/sessions.domain.test.js"
+    "test:unit": "node --test server/test/sessions.validation.test.js server/test/sessions.domain.test.js",
+    "test:api": "node --env-file=.env --test server/test/sessions.api.test.js"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
