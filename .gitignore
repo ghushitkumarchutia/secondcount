@@ -7,6 +7,3 @@ playwright/.cache/
 .env
 .env.*
 !.env.example
-# /docs/Frigga-Cloud-Software-Developer-Intern-Technical-Task.md
-# /docs/SecondCount-Frigga-Cloud-Recommendation.md
-# /docs/SecondCount-Development-Plan.md
