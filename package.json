@@ -1,0 +1,28 @@
+{
+  "name": "secondcount",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.21.3",
+  "engines": {
+    "node": "24.x",
+    "npm": "11.21.3"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev --workspace client",
+    "build": "npm run build --workspace client",
+    "lint": "eslint .",
+    "test:unit": "node --test server/test/sessions.validation.test.js server/test/sessions.domain.test.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1"
+  }
+}
