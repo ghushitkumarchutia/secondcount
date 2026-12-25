@@ -17,7 +17,7 @@
     "dev:web": "npm run dev --workspace client",
     "build": "npm run build --workspace client",
     "lint": "eslint .",
-    "test:unit": "node --test server/test/sessions.validation.test.js server/test/sessions.domain.test.js",
+    "test:unit": "node --test client/test/validation.test.js server/test/sessions.validation.test.js server/test/sessions.domain.test.js",
     "test:api": "node --env-file=.env --test server/test/sessions.api.test.js"
   },
   "devDependencies": {
